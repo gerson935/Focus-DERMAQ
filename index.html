@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DERMAQ™ — Análisis Comparativo Focus Group 1 vs 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F4EF;
+  --surface: #FFFFFF;
+  --surface-2: #F0ECE4;
+  --border: rgba(0,0,0,0.08);
+  --text: #1A1814;
+  --text-muted: #6B6560;
+  --green: #2A6B4F;
+  --green-light: #EAF3EE;
+  --green-border: rgba(42,107,79,0.2);
+  --red: #8B2A2A;
+  --red-light: #F5EAEA;
+  --red-border: rgba(139,42,42,0.2);
+  --amber: #8B6A00;
+  --amber-light: #FBF5E0;
+  --amber-border: rgba(139,106,0,0.2);
+  --blue: #1A3A6B;
+  --blue-light: #EAF0F7;
+  --blue-border: rgba(26,58,107,0.2);
+  --ink: #1A1814;
+  --accent: #C4502A;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  line-height: 1.65;
+}
+
+/* ---- HEADER ---- */
+.masthead {
+  background: var(--ink);
+  color: #F7F4EF;
+  padding: 56px 48px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.masthead::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--accent), #E8A87C, var(--accent));
+}
+.masthead-inner { max-width: 1080px; margin: 0 auto; }
+.masthead-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(247,244,239,0.45); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.masthead-tag::before {
+  content:''; display:inline-block; width:24px; height:1px;
+  background: var(--accent);
+}
+.masthead h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 400; line-height: 1.15;
+  margin-bottom: 16px;
+}
+.masthead h1 em { font-style:italic; color: #E8A87C; }
+.masthead-sub {
+  color: rgba(247,244,239,0.6);
+  font-size: 14px; font-weight: 300; max-width: 580px;
+}
+.meta-chips {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
+}
+.chip {
+  background: rgba(247,244,239,0.08); border: 1px solid rgba(247,244,239,0.15);
+  border-radius: 4px; padding: 5px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  color: rgba(247,244,239,0.55);
+}
+.chip.highlight { background: rgba(196,80,42,0.2); border-color: rgba(196,80,42,0.4); color: #E8A87C; }
+
+/* ---- LAYOUT ---- */
+.container { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
+
+/* ---- SECTION HEADER ---- */
+.section-header {
+  display: flex; align-items: baseline; gap: 16px;
+  margin-bottom: 28px; margin-top: 56px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-number {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; color: var(--accent); letter-spacing: 1px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 400;
+}
+.section-first { margin-top: 0; }
+
+/* ---- FG PROFILE CARDS ---- */
+.fg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fg-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px;
+  position: relative;
+}
+.fg-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  border-radius:12px 12px 0 0;
+}
+.fg-card.fg1::before { background: #2A6B4F; }
+.fg-card.fg2::before { background: #1A3A6B; }
+.fg-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.fg-card.fg1 .fg-label { color: var(--green); }
+.fg-card.fg2 .fg-label { color: var(--blue); }
+.fg-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 400; margin-bottom: 16px;
+}
+.fg-attr { display:flex; justify-content:space-between; font-size:13px; padding: 7px 0; border-bottom: 1px solid var(--surface-2); }
+.fg-attr:last-child { border-bottom:none; }
+.fg-attr-label { color: var(--text-muted); font-weight:300; }
+.fg-attr-value { font-weight: 500; font-size:12px; }
+
+/* ---- DIMENSION TABLE ---- */
+.dim-table { width:100%; border-collapse:collapse; font-size:13px; }
+.dim-table th {
+  text-align:left; padding: 10px 14px;
+  background: var(--ink); color: #F7F4EF;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  font-weight: 500;
+}
+.dim-table th:first-child { border-radius: 8px 0 0 0; width: 18%; }
+.dim-table th:last-child { border-radius: 0 8px 0 0; }
+.dim-table td {
+  padding: 14px; vertical-align: top;
+  border-bottom: 1px solid var(--surface-2);
+  line-height: 1.5;
+}
+.dim-table tr:last-child td { border-bottom: none; }
+.dim-table tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+.dim-name {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  font-weight: 500; color: var(--text-muted); letter-spacing: 0.5px;
+}
+.tag-green { color: var(--green); font-weight:600; font-size:11px; }
+.tag-blue { color: var(--blue); font-weight:600; font-size:11px; }
+.tag-red { color: var(--red); font-weight:600; font-size:11px; }
+.tag-amber { color: var(--amber); font-weight:600; font-size:11px; }
+
+/* ---- INSIGHT CARDS ---- */
+.insight-stack { display: flex; flex-direction: column; gap: 16px; }
+.insight-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.insight-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.insight-head {
+  display: flex; align-items: stretch; gap: 0;
+}
+.insight-accent {
+  width: 5px; flex-shrink:0;
+}
+.insight-head-content {
+  padding: 20px 24px; flex:1;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.insight-icon {
+  width:38px; height:38px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 16px; flex-shrink:0; margin-top:2px;
+}
+.insight-meta { flex: 1; }
+.insight-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  font-weight: 600; margin-bottom: 4px;
+}
+.insight-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 400; line-height: 1.3;
+}
+.insight-body { padding: 0 24px 20px 24px; }
+.insight-text { font-size: 13.5px; color: var(--text-muted); font-weight:300; margin-bottom: 14px; }
+.insight-text strong { color: var(--text); font-weight:500; }
+.evidence-box {
+  background: var(--surface-2); border-radius:8px;
+  padding: 12px 16px; margin-bottom: 12px;
+}
+.evidence-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+  font-weight: 600; margin-bottom: 6px;
+}
+.evidence-text { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
+.evidence-text em { font-style: normal; font-weight:500; color: var(--text); }
+.action-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 14px; border-radius: 8px;
+  font-size: 13px; font-weight: 500;
+}
+.action-row svg { flex-shrink:0; margin-top:2px; }
+
+/* Valencia colors */
+.v-green .insight-accent { background: var(--green); }
+.v-green .insight-icon { background: var(--green-light); border: 1px solid var(--green-border); }
+.v-green .insight-badge { color: var(--green); }
+.v-green .evidence-tag { color: var(--green); }
+.v-green .action-row { background: var(--green-light); color: var(--green); }
+
+.v-red .insight-accent { background: var(--red); }
+.v-red .insight-icon { background: var(--red-light); border: 1px solid var(--red-border); }
+.v-red .insight-badge { color: var(--red); }
+.v-red .evidence-tag { color: var(--red); }
+.v-red .action-row { background: var(--red-light); color: var(--red); }
+
+.v-amber .insight-accent { background: var(--amber); }
+.v-amber .insight-icon { background: var(--amber-light); border: 1px solid var(--amber-border); }
+.v-amber .insight-badge { color: var(--amber); }
+.v-amber .evidence-tag { color: var(--amber); }
+.v-amber .action-row { background: var(--amber-light); color: var(--amber); }
+
+.v-blue .insight-accent { background: var(--blue); }
+.v-blue .insight-icon { background: var(--blue-light); border: 1px solid var(--blue-border); }
+.v-blue .insight-badge { color: var(--blue); }
+.v-blue .evidence-tag { color: var(--blue); }
+.v-blue .action-row { background: var(--blue-light); color: var(--blue); }
+
+/* ---- PRICE VISUAL ---- */
+.price-container { margin: 14px 0 10px; }
+.price-track {
+  position: relative; height: 36px;
+  background: var(--surface-2); border-radius: 8px; overflow:visible;
+}
+.price-zone {
+  position:absolute; top:0; bottom:0;
+  border-radius: 8px;
+}
+.price-pin {
+  position:absolute; top:-8px; bottom:-8px;
+  width:2px;
+}
+.price-pin-label {
+  position:absolute; top:-22px;
+  font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:600;
+  white-space:nowrap; transform:translateX(-50%);
+}
+.price-scale {
+  display:flex; justify-content:space-between;
+  font-family:'IBM Plex Mono',monospace; font-size:10px;
+  color: var(--text-muted); margin-top:6px;
+}
+
+/* ---- QUOTE BOX ---- */
+.quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.quote-item {
+  background: var(--surface-2); border-radius:8px; padding: 12px 14px;
+  border-left: 3px solid;
+  font-size: 12.5px; color: var(--text-muted); font-style: italic;
+  line-height: 1.5;
+}
+.quote-name {
+  font-style:normal; font-weight:600; font-size:11px;
+  font-family:'IBM Plex Mono',monospace; letter-spacing:0.5px;
+  margin-top: 6px; display:block;
+}
+.fg1-quote { border-color: var(--green); }
+.fg2-quote { border-color: var(--blue); }
+.fg1-name { color: var(--green); }
+.fg2-name { color: var(--blue); }
+
+/* ---- DIVERGENCE BOX ---- */
+.diverg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.diverg-col { background: var(--surface-2); border-radius:8px; padding: 14px 16px; }
+.diverg-col-label {
+  font-family:'IBM Plex Mono',monospace; font-size:10px;
+  letter-spacing:1px; text-transform:uppercase; font-weight:600;
+  margin-bottom: 8px;
+}
+.diverg-col ul { list-style:none; padding:0; }
+.diverg-col li { font-size:12.5px; color: var(--text-muted); padding: 4px 0; line-height:1.45; }
+.diverg-col li::before { content:'— '; }
+
+/* ---- FOOTER ---- */
+.footer {
+  margin-top: 64px; padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: flex-end;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-left { font-size:11px; color: var(--text-muted); line-height: 1.7; }
+.footer-right {
+  font-family:'IBM Plex Mono',monospace; font-size:10px;
+  color: var(--text-muted); letter-spacing:0.5px;
+}
+
+@media(max-width:680px) {
+  .masthead { padding: 36px 20px 32px; }
+  .fg-grid, .diverg-grid, .quote-grid { grid-template-columns:1fr; }
+  .dim-table { font-size:12px; }
+  .footer { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-tag">ESAN Universidad · ICM 2026-1 · Prof. Cornejo Villena</div>
+    <h1>DERMAQ™<br><em>Análisis Comparativo</em><br>Focus Group 1 vs 2</h1>
+    <div class="masthead-sub">Síntesis de hallazgos, convergencias, divergencias y nuevos insights emergentes. Marco: Micro-interlocutor Analysis (Onwuegbuzie, Dickinson, Leech & Zoran, 2009).</div>
+    <div class="meta-chips">
+      <div class="chip">FG1 · 6 mujeres · Lima · Piel sensible</div>
+      <div class="chip">FG2 · 5 participantes · Mixto · ESAN</div>
+      <div class="chip highlight">2 Focus Groups · 11 participantes · 60+ preguntas</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SECCIÓN 0: PERFILES -->
+<div class="section-header section-first">
+  <span class="section-number">00</span>
+  <span class="section-title">Perfil de cada grupo</span>
+</div>
+<div class="fg-grid">
+  <div class="fg-card fg1">
+    <div class="fg-label">Focus Group 1</div>
+    <div class="fg-title">Segmento femenino — tratamiento activo</div>
+    <div class="fg-attr"><span class="fg-attr-label">Participantes</span><span class="fg-attr-value">6 mujeres (Victoria, Edith, Melanie, Hermina, Angelina, Shady)</span></div>
+    <div class="fg-attr"><span class="fg-attr-label">Perfil de piel</span><span class="fg-attr-value">Sensible, mixta, con historial de manchas</span></div>
+    <div class="fg-attr"><span class="fg-attr-label">Experiencia skincare</span><span class="fg-attr-value">Alta — rutinas consolidadas, varias con dermatólogo</span></div>
+    <div class="fg-attr"><span class="fg-attr-label">Marcas dominantes</span><span class="fg-attr-value">CeraVe (4/6), La Roche-Posay, Neutrogena</span></div>
+    <div class="fg-attr"><span class="fg-attr-label">Precio de referencia</span><span class="fg-attr-value">S/60–85 · moda S/70</span></div>
+    <div class="fg-attr"><span class="fg-attr-label">Canal preferido</span><span class="fg-attr-value">Farmacia física (Mifarma / Inkafarma)</span></div>
+  </div>
+  <div class="fg-card fg2">
+    <div class="fg-label">Focus Group 2</div>
+    <div class="fg-title">Segmento mixto — conciencia emergente</div>
+    <div class="fg-attr"><span class="fg-attr-label">Participantes</span><span class="fg-attr-value">5 (Daniela, Camila, Hugo, Ángela, Rafael)</span></div>
+    <div class="fg-attr"><span class="fg-attr-label">Perfil de piel</span><span class="fg-attr-value">Mixta/grasa, acné activo, piel masculina incluida</span></div>
+    <div class="fg-attr"><span class="fg-attr-label">Experiencia skincare</span><span class="fg-attr-value">Media-baja — rutinas incompletas o delegadas</span></div>
+    <div class="fg-attr"><span class="fg-attr-label">Marcas dominantes</span><span class="fg-attr-value">CeraVe, Cetaphil, Sensilis, marcas coreanas</span></div>
+    <div class="fg-attr"><span class="fg-attr-label">Precio de referencia</span><span class="fg-attr-value">S/80–110 · moda S/85–100</span></div>
+    <div class="fg-attr"><span class="fg-attr-label">Canal preferido</span><span class="fg-attr-value">Farmacia + TikTok/dermatólogos en RRSS</span></div>
+  </div>
+</div>
+
+<!-- SECCIÓN 1: TABLA COMPARATIVA -->
+<div class="section-header">
+  <span class="section-number">01</span>
+  <span class="section-title">Matriz de convergencias y divergencias por dimensión</span>
+</div>
+<table class="dim-table">
+  <thead>
+    <tr>
+      <th>Dimensión</th>
+      <th>Focus Group 1</th>
+      <th>Focus Group 2</th>
+      <th>Veredicto</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><div class="dim-name">RUTINA SKINCARE</div></td>
+      <td>Rutinas bidiarias consolidadas (mañana/noche). Alta consistencia. Todas aplican limpiador + crema.</td>
+      <td>Rutinas incompletas o parciales. Hugo delega en hermana. Rafael solo se lava la cara. Inconsistencia frecuente por ritmo universitario.</td>
+      <td><span class="tag-amber">DIVERGENCIA</span><br>FG1 es más disciplinado. FG2 es el usuario aspiracional que DERMAQ debe convertir.</td>
+    </tr>
+    <tr>
+      <td><div class="dim-name">POLUCIÓN COMO PROBLEMA</div></td>
+      <td>Reconocen polución como factor real (experiencias propias en Lima). Consenso 6/6.</td>
+      <td>No tenían conciencia del daño a la piel por polución antes de la sesión. El moderador tuvo que explicarlo. Tras la explicación, lo percibieron como grave.</td>
+      <td><span class="tag-red">BRECHA CRÍTICA</span><br>FG1 ya era consciente. FG2 requiere educación previa. DERMAQ necesita comunicación que genere consciencia, no solo solución.</td>
+    </tr>
+    <tr>
+      <td><div class="dim-name">RECEPCIÓN DE DERMAQ</div></td>
+      <td>Interés con escepticismo protector. Exigen aval dermatológico y prueba personal. "Parece innovador" pero condicionado.</td>
+      <td>Recepción positiva más espontánea. Camila: "bastante competitivo". Rafael: "si no fuera muy costoso, lo compraría". Interés más emocional, menos técnico.</td>
+      <td><span class="tag-green">CONVERGENCIA PARCIAL</span><br>Ambos grupos aceptan el concepto. FG2 menos exigente técnicamente pero más sensible al precio.</td>
+    </tr>
+    <tr>
+      <td><div class="dim-name">PRECIO ACEPTABLE</div></td>
+      <td>S/60–85. Moda S/70. Piso psicológico: S/50. Techo: ~S/100 (Victoria).</td>
+      <td>S/80–110. Hugo: S/85. Ángela: S/100–120. Rafael: S/85–110. Camila: S/90–99. Moda en S/85–100.</td>
+      <td><span class="tag-amber">DIVERGENCIA VALIOSA</span><br>FG2 tolera precio más alto porque compara con bloqueadores premium (Fresh Glow S/120). El rango S/55–65 de DERMAQ es percibido como accesible en ambos grupos.</td>
+    </tr>
+    <tr>
+      <td><div class="dim-name">GENERADOR DE CONFIANZA</div></td>
+      <td>Prueba personal + aval dermatólogo + certificaciones. Desconfía de influencers masivos.</td>
+      <td>Aval de dermatólogo (presencial o en RRSS/TikTok) + reseñas + precio racional. Camila y Ángela sí valoran dermatólogos en TikTok/Instagram.</td>
+      <td><span class="tag-green">CONVERGENCIA</span><br>Dermatólogo como figura de autoridad es universal. FG2 abre la puerta a canal digital (TikTok científico) que FG1 rechazaba.</td>
+    </tr>
+    <tr>
+      <td><div class="dim-name">CANAL DE COMPRA</div></td>
+      <td>Farmacia física exclusiva (Mifarma, Inkafarma, Dermotienda). Bodega = descalificación inmediata.</td>
+      <td>Farmacia física + Dermotienda + apps internacionales (YesStyle). Camila ya compra online. Más diversificado.</td>
+      <td><span class="tag-green">CONVERGENCIA</span><br>Farmacia física es piso mínimo para ambos. FG2 agrega canal online como complemento aceptado.</td>
+    </tr>
+    <tr>
+      <td><div class="dim-name">TEXTURA IDEAL</div></td>
+      <td>Transparente, no grasosa, efecto mate, ligera. Rechazo a acabado brillante.</td>
+      <td>Hugo: rechaza bloqueadores con brillo ("cara caliente y pesada"). Rafael: "si fuera ligero lo compraría". Presentación en barra mencionada como práctica.</td>
+      <td><span class="tag-green">CONVERGENCIA TOTAL</span><br>Textura ligera, sin brillo, no comedogénica es requisito universal en ambos grupos.</td>
+    </tr>
+    <tr>
+      <td><div class="dim-name">PACKAGING</div></td>
+      <td>Rechazo unánime al diseño actual. Piden colores pastel, imagen femenina, bandera peruana.</td>
+      <td>No se mostró el envase. Sin datos directos en FG2. Rafael y Camila mencionaron preferencia por formatos prácticos (barra, sachet).</td>
+      <td><span class="tag-amber">DATO INCOMPLETO EN FG2</span><br>Para FG2 mixto, la presentación práctica puede ser más relevante que la estética femenina del FG1.</td>
+    </tr>
+    <tr>
+      <td><div class="dim-name">ESTRATEGIA DE TRIAL</div></td>
+      <td>Consenso total 6/6: prueba personal antes de compra. Hermina mencionó ferias. Miniaturas.</td>
+      <td>Rafael: "compraría versión pequeñita para probar". Ángela sugiere "pruebas gratuitas en punto de venta". Patrón idéntico.</td>
+      <td><span class="tag-green">CONVERGENCIA TOTAL</span><br>Trial gratuito o miniatura es el detonador de adopción en ambos grupos. Estrategia de sampling es obligatoria.</td>
+    </tr>
+    <tr>
+      <td><div class="dim-name">ROL DE INFLUENCERS</div></td>
+      <td>4/6 los rechazan. Shady menciona Teresa Bali como caso aislado de confianza.</td>
+      <td>Camila y Ángela confían en dermatólogos que crean contenido en TikTok/Instagram. Hugo rechaza influencers sin credencial. Rafael también busca aval médico.</td>
+      <td><span class="tag-amber">MATIZ NUEVO</span><br>FG2 distingue entre "influencer comercial" (rechazado) y "dermatólogo con perfil digital" (aceptado). Esta distinción no apareció en FG1 con esta claridad.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECCIÓN 2: INSIGHTS NUEVOS EMERGENTES DEL FG2 -->
+<div class="section-header">
+  <span class="section-number">02</span>
+  <span class="section-title">Insights nuevos que emerge solo del Focus Group 2</span>
+</div>
+<div class="insight-stack">
+
+  <!-- INSIGHT N1 -->
+  <div class="insight-card v-blue">
+    <div class="insight-head">
+      <div class="insight-accent"></div>
+      <div class="insight-head-content">
+        <div class="insight-icon">◈</div>
+        <div class="insight-meta">
+          <div class="insight-badge">Nuevo · FG2 Exclusivo · Oportunidad de Segmento</div>
+          <div class="insight-title">Existe un segmento masculino latente no explorado en FG1</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-text">Hugo y Rafael representan un perfil completamente ausente en FG1: <strong>hombres jóvenes con conciencia de piel pero rutinas mínimas</strong>. Hugo delega su skincare en su hermana y la sigue por resultados, no por convicción. Rafael solo se lava la cara porque "es lo que puede mantener". Ambos <strong>aceptarían DERMAQ si es fácil de usar y no deja residuo grillante</strong>. Este segmento no exige packaging femenino ni certificaciones cruelty-free: les importa eficacia y simplicidad.</div>
+      <div class="evidence-box">
+        <div class="evidence-tag">Evidencia directa — FG2</div>
+        <div class="evidence-text">Rafael: <em>"Si fuera ligero, sí lo compraría"</em>. Hugo: <em>"he dejado de usar fotoprotector porque la mayoría dejaba como una capita muy brillante"</em>. Barrera de adopción masculina = textura, no precio ni concepto.</div>
+      </div>
+      <div class="action-row">→ Acción: Desarrollar comunicación y formato unisex para DERMAQ. El segmento masculino universitario es adoptante temprano si el producto es de textura mate y aplicación rápida.</div>
+    </div>
+  </div>
+
+  <!-- INSIGHT N2 -->
+  <div class="insight-card v-amber">
+    <div class="insight-head">
+      <div class="insight-accent"></div>
+      <div class="insight-head-content">
+        <div class="insight-icon">◎</div>
+        <div class="insight-meta">
+          <div class="insight-badge">Nuevo · FG2 Exclusivo · Alerta de Comunicación</div>
+          <div class="insight-title">La polución como daño a la piel no es conocimiento previo: DERMAQ debe enseñar antes de vender</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-text">En FG1, las participantes ya reconocían que la polución afecta su piel por experiencia propia (Melanie migrante, Angelina con construcción, Edith en zona de mecánicos). En FG2, <strong>ninguno lo sabía antes de que el moderador lo explicara</strong>. Daniela: "no le había dado la importancia". Este hallazgo revela que <strong>DERMAQ no puede asumir que el consumidor entiende el problema que resuelve</strong>. La comunicación debe construir el problema antes de presentar la solución.</div>
+      <div class="evidence-box">
+        <div class="evidence-tag">Patrón micro-interlocutor (Onwuegbuzie et al., 2009)</div>
+        <div class="evidence-text">Las respuestas al bloque de polución en FG2 fueron <em>divergentes antes de la explicación</em> (indiferencia, duda) y <em>convergentes después</em> (todos lo percibieron grave). Este cambio dentro de la sesión confirma que la educación previa es el verdadero detonador del interés.</div>
+      </div>
+      <div class="action-row">→ Acción: La primera capa de comunicación de DERMAQ debe ser educativa: "¿Sabes cuánto te afecta el aire de Lima?" antes de hablar del producto. Contenido en TikTok con datos de calidad del aire de Lima como hook.</div>
+    </div>
+  </div>
+
+  <!-- INSIGHT N3 -->
+  <div class="insight-card v-green">
+    <div class="insight-head">
+      <div class="insight-accent"></div>
+      <div class="insight-head-content">
+        <div class="insight-icon">✦</div>
+        <div class="insight-meta">
+          <div class="insight-badge">Nuevo · FG2 Exclusivo · Oportunidad de Canal</div>
+          <div class="insight-title">TikTok científico = canal legítimo para FG2, puente hacia la generación más joven</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-text">FG1 rechazó casi uniformemente a los influencers como fuente de decisión dermatológica. FG2 introduce una distinción crítica: <strong>rechazan influencers comerciales, pero confían en dermatólogos que usan TikTok o Instagram para educar</strong>. Camila sigue a una dermatóloga en Instagram que hace reseñas. Ángela propone pruebas gratuitas en punto de venta combinadas con RRSS. Esta distinción abre un canal que FG1 no validó.</div>
+      <div class="quote-grid">
+        <div class="quote-item fg2-quote">
+          "Si un dermatólogo tiene su TikTok y recomienda cosas... ese tipo de personas."
+          <span class="quote-name fg2-name">— Camila · FG2</span>
+        </div>
+        <div class="quote-item fg2-quote">
+          "Si son influencers, no creo que optaría comprar, pero si un doctor lo recomienda, sí."
+          <span class="quote-name fg2-name">— Ángela · FG2</span>
+        </div>
+      </div>
+      <div class="action-row" style="margin-top:14px">→ Acción: Alianza con 2–3 dermatólogos peruanos con audiencia en TikTok/Instagram. No influencer marketing tradicional, sino co-creación de contenido educativo con aval médico firmado.</div>
+    </div>
+  </div>
+
+  <!-- INSIGHT N4 -->
+  <div class="insight-card v-amber">
+    <div class="insight-head">
+      <div class="insight-accent"></div>
+      <div class="insight-head-content">
+        <div class="insight-icon">◆</div>
+        <div class="insight-meta">
+          <div class="insight-badge">Nuevo · FG2 Exclusivo · Alerta de Precio</div>
+          <div class="insight-title">El techo de precio real es más alto de lo que FG1 sugería: S/85–110 con justificación</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-text">FG1 ancló su percepción de precio en comparación con CeraVe (~S/60–80). FG2 tiene un <strong>benchmark más premium</strong>: Camila compara con Fresh Glow (S/120) y Skin Ceuticals; Hugo y Rafael mencionan rangos de S/85–110 como razonables para un producto con propiedades adicionales. Esto significa que <strong>el precio de lanzamiento de S/55–65 puede estar dejando valor en la mesa</strong> o comunicando menor calidad percibida para el segmento FG2.</div>
+      <div class="price-container">
+        <div class="price-track">
+          <div class="price-zone" style="left:10%;width:35%;background:rgba(42,107,79,0.12);border:1px solid rgba(42,107,79,0.3);"></div>
+          <div class="price-zone" style="left:38%;width:35%;background:rgba(26,58,107,0.12);border:1px solid rgba(26,58,107,0.3);"></div>
+          <div class="price-pin" style="left:10%;background:#8B2A2A;">
+            <span class="price-pin-label" style="color:var(--red)">Piso S/50</span>
+          </div>
+          <div class="price-pin" style="left:30%;background:var(--green);">
+            <span class="price-pin-label" style="color:var(--green)">FG1 S/70</span>
+          </div>
+          <div class="price-pin" style="left:55%;background:var(--blue);">
+            <span class="price-pin-label" style="color:var(--blue)">FG2 S/95</span>
+          </div>
+          <div class="price-pin" style="left:78%;background:var(--text-muted);">
+            <span class="price-pin-label">Techo S/120</span>
+          </div>
+        </div>
+        <div class="price-scale">
+          <span>S/30</span><span>S/55</span><span>S/80</span><span>S/105</span><span>S/130</span>
+        </div>
+      </div>
+      <div class="action-row">→ Acción: Evaluar precio de lanzamiento diferenciado o escalonado. S/59.90 para farmacia de barrio / S/79.90 para Dermotienda y Jockey. El mismo producto, posicionamiento de canal distinto.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECCIÓN 3: CONVERGENCIAS REFORZADAS -->
+<div class="section-header">
+  <span class="section-number">03</span>
+  <span class="section-title">Convergencias que FG2 confirma y refuerza</span>
+</div>
+<div class="insight-stack">
+
+  <div class="insight-card v-green">
+    <div class="insight-head">
+      <div class="insight-accent"></div>
+      <div class="insight-head-content">
+        <div class="insight-icon">●</div>
+        <div class="insight-meta">
+          <div class="insight-badge">Confirmado · Ambos grupos · Señal fuerte</div>
+          <div class="insight-title">Trial obligatorio: ningún grupo compra sin probar primero — convergencia 11/11</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-text">El hallazgo más robusto de toda la investigación cualitativa: <strong>la totalidad de los 11 participantes en ambos focus groups señalan que la prueba personal es su factor decisivo de compra</strong>. No la recomendación de amigas, no el precio, no el packaging. La piel es percibida como algo tan individual que solo la experiencia propia valida el producto. FG2 agrega que la forma práctica del envase (barra, sachet) puede facilitar el trial espontáneo.</div>
+      <div class="quote-grid">
+        <div class="quote-item fg1-quote">
+          "Yo creo que más es probar por uno mismo. Cada uno tiene distinto tipo de piel."
+          <span class="quote-name fg1-name">— Victoria · FG1</span>
+        </div>
+        <div class="quote-item fg2-quote">
+          "Tal vez compraría una prueba, esas versiones más pequeñitas. Si siento que me va bien, compraría versión grande."
+          <span class="quote-name fg2-name">— Rafael · FG2</span>
+        </div>
+      </div>
+      <div class="action-row" style="margin-top:14px">→ Confirmado: Estrategia de sampling es el eje central de la estrategia de lanzamiento. Sin trial masivo, no hay adopción en ninguno de los dos segmentos.</div>
+    </div>
+  </div>
+
+  <div class="insight-card v-green">
+    <div class="insight-head">
+      <div class="insight-accent"></div>
+      <div class="insight-head-content">
+        <div class="insight-icon">◉</div>
+        <div class="insight-meta">
+          <div class="insight-badge">Confirmado · Ambos grupos · Barrera de entrada</div>
+          <div class="insight-title">Textura ligera, mate y no grasosa es requisito no negociable — mención espontánea en ambos grupos</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-text">En FG1, todas pidieron textura transparente y no comedogénica. En FG2, Hugo explicó que <strong>dejó de usar fotoprotector precisamente por la textura grillante</strong>. Rafael condicionó su compra explícitamente a que "fuera ligero". Camila mencionó que preferiría formato en barra porque no remueve el maquillaje. La textura del producto no es un atributo deseable: <strong>es una barrera de eliminación si no se cumple</strong>.</div>
+      <div class="action-row">→ Confirmado: La comunicación debe destacar "acabado mate, textura gel-fluida, sin residuo blanco" como primer atributo sensorial. Antes que anti-polución o anti-manchas, el tactil importa.</div>
+    </div>
+  </div>
+
+  <div class="insight-card v-green">
+    <div class="insight-head">
+      <div class="insight-accent"></div>
+      <div class="insight-head-content">
+        <div class="insight-icon">✚</div>
+        <div class="insight-meta">
+          <div class="insight-badge">Confirmado · Ambos grupos · Credibilidad</div>
+          <div class="insight-title">El dermatólogo es la única figura de autoridad aceptada — farmacia física el único canal validado</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-text">Ambos grupos convergen en que <strong>ni vendedores de farmacia, ni influencers comerciales, ni catálogos</strong> generan confianza para skincare. El dermatólogo — presencial o con perfil digital educativo — es el único validador aceptado. FG2 extiende esto al canal online (TikTok/Instagram de dermatólogos reales). La farmacia física sigue siendo el punto de compra preferido, pero FG2 acepta Dermotienda y plataformas digitales como complemento.</div>
+      <div class="action-row">→ Confirmado: La estrategia de go-to-market debe priorizar alianzas con dermatólogos, distribución en Mifarma/Inkafarma/Dermotienda, y contenido educativo firmado por profesionales de salud.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">
+    <strong>DERMAQ™</strong> · Análisis Comparativo Focus Group 1 vs 2<br>
+    Marco metodológico: Onwuegbuzie, A.J., Dickinson, W.B., Leech, N.L. & Zoran, A.G. (2009).<br>
+    <em>A Qualitative Framework for Collecting and Analyzing Data in Focus Group Research.</em><br>
+    International Journal of Qualitative Methods, 8(3), 1–21.<br>
+    Colaboración con Medifarma S.A. · ESAN Universidad · Ciclo 2026-1
+  </div>
+  <div class="footer-right">
+    ICM · Cornejo Villena<br>
+    FG1 · FG2 · NLP Analysis
+  </div>
+</div>
+
+</div>
+</body>
+</html>
